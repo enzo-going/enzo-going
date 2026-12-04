@@ -6,7 +6,7 @@ Estudante de Ciência da Computação · Backend em Python e Node.js · Automaç
 
 ---
 
-Sou estudante de Ciência da Computação na Universidade Católica de Santos (5º de 8 semestres) e construo sistemas de backend e automação que rodam de verdade: uma plataforma de TV corporativa em produção, monitores de rede e de impressoras e um helpdesk empacotado para Windows. Também desenvolvo projetos de análise de dados e Machine Learning. Gosto de código bem organizado, testes automatizados e documentação clara.
+Sou estudante de Ciência da Computação na Universidade Católica de Santos (6º de 8 semestres) e construo sistemas de backend e automação que rodam de verdade: uma plataforma de TV corporativa em produção, monitores de rede e de impressoras e um helpdesk empacotado para Windows. Também desenvolvo projetos de análise de dados e Machine Learning. Gosto de código bem organizado, testes automatizados e documentação clara.
 
 Atualmente em estágio na área de TI, onde aplico desenvolvimento e automação no dia a dia.
 
