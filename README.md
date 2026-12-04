@@ -14,7 +14,7 @@ Atualmente em estágio na área de TI, onde aplico desenvolvimento e automação
 
 <a href="https://github.com/pce-clinica-psicologia"><img src="https://github.com/pce-clinica-psicologia.png" width="76" alt="PCE — Clínica de Psicologia"></a>
 
-Integro a organização **[PCE — Clínica de Psicologia](https://github.com/pce-clinica-psicologia)**, onde a equipe desenvolve o **[clinica-app](https://github.com/pce-clinica-psicologia/clinica-app)** (*psicomanager*) — sistema de gestão de clínica construído por squads que trabalham em paralelo no mesmo repositório.
+Integro a organização **[PCE — Clínica de Psicologia](https://github.com/pce-clinica-psicologia)**, onde a equipe desenvolve o **[clinica-app](https://github.com/pce-clinica-psicologia/clinica-app)** (*psicomanager*) — sistema de gestão de clínica construído por squads que trabalham em paralelo no mesmo repositório. Fiquei com dois épicos inteiros: **vinculação e agendamento** (agenda com checagem de conflito e séries recorrentes, só entre paciente e psicólogo vinculado) e **triagem e prontuário** (dado clínico restrito a quem atende o paciente).
 
 | | |
 |---|---|
@@ -58,6 +58,7 @@ Integro a organização **[PCE — Clínica de Psicologia](https://github.com/pc
 | windows-deploy-kit *(código privado)* | Pendrive que prepara e restaura máquinas Windows sem acompanhamento: etapas idempotentes, modo simulação e entrada no domínio sem senha em disco. | PowerShell · Windows · Active Directory |
 | [tactical-autobattler-python](https://github.com/enzo-going/tactical-autobattler-python) | Jogo tático por turnos jogável no navegador: o mesmo pacote Python roda via Pyodide, sem servidor. Uma ordem por unidade e alvo confirmado, com um laboratório de simulação ao lado — estratégias de bot, torneios e relatórios JSON. | Python · OOP · Pyodide · unittest |
 | [analise-cesta-basica-brasil](https://github.com/enzo-going/analise-cesta-basica-brasil) | Análise exploratória da evolução da cesta básica em capitais do Sudeste com dados DIEESE. Dashboard via GitHub Pages. | Python · Pandas · Plotly · Jupyter |
+| [simulador-riscv-grupo7](https://github.com/enzo-going/simulador-riscv-grupo7) — *em dupla* | Computador RISC-V (RV32I) simulado em C: CPU com a instrução própria MAX, barramento, RAM/VRAM, E/S programada e interrupções, mais cache associativa com LRU, depurador interativo e modelo de pipeline de 5 estágios. 144 verificações em CI. | C · RISC-V · GCC · Make |
 | [network-folder-search](https://github.com/enzo-going/network-folder-search) | Busca em pastas e compartilhamentos de rede por índice local, somente leitura: cataloga uma vez e responde em segundos. | PowerShell · Windows · CSV |
 
 ---
