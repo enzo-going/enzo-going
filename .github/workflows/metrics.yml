@@ -15,12 +15,33 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Verificar escopo do token de métricas
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.request
+
+          token = os.environ["METRICS_TOKEN"]
+          if not token.startswith("ghp_"):
+              raise SystemExit("Configure METRICS_TOKEN com um PAT clássico sem escopos.")
+          request = urllib.request.Request(
+              "https://api.github.com/user",
+              headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+          )
+          with urllib.request.urlopen(request, timeout=15) as response:
+              scopes = response.headers.get("X-OAuth-Scopes")
+          if scopes is None or scopes.strip():
+              raise SystemExit("METRICS_TOKEN precisa ter o escopo verificado e estar sem permissões adicionais.")
+          PY
       # Fixado no commit (imutavel) em vez da branch movel 'latest': esta acao
       # roda com um token pessoal, entao codigo novo nao deve entrar sozinho.
       # 6583672 = v3.34, exatamente o que a branch 'latest' aponta hoje.
       - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           token: ${{ secrets.METRICS_TOKEN }}
+          use_prebuilt_image: no
           filename: metrics.svg
           # "activity" mostra a atividade recente (commits, PRs, issues).
           base: header, activity, community, repositories
