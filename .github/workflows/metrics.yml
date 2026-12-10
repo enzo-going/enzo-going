@@ -12,46 +12,23 @@ concurrency:
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - name: Verificar escopo do token de métricas
-        env:
-          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import os
-          import urllib.request
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-          token = os.environ["METRICS_TOKEN"]
-          if not token.startswith("ghp_"):
-              raise SystemExit("Configure METRICS_TOKEN com um PAT clássico sem escopos.")
-          request = urllib.request.Request(
-              "https://api.github.com/user",
-              headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-          )
-          with urllib.request.urlopen(request, timeout=15) as response:
-              scopes = response.headers.get("X-OAuth-Scopes")
-          if scopes is None or scopes.strip():
-              raise SystemExit("METRICS_TOKEN precisa ter o escopo verificado e estar sem permissões adicionais.")
-          PY
-      # Fixado no commit (imutavel) em vez da branch movel 'latest': esta acao
-      # roda com um token pessoal, entao codigo novo nao deve entrar sozinho.
-      # 6583672 = v3.34, exatamente o que a branch 'latest' aponta hoje.
-      - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          use_prebuilt_image: no
-          filename: metrics.svg
-          # "activity" mostra a atividade recente (commits, PRs, issues).
-          base: header, activity, community, repositories
-          base_indepth: yes
-          # Linguagens via API do GitHub: respeita .gitattributes (HTML gerado excluído),
-          # rápido e sem timeout. Python e o ecossistema de dados ficam dominantes.
-          plugin_languages: yes
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-          plugin_languages_colors: github
-          output_action: commit
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          committer_message: "chore(metrics): update metrics [skip ci]"
+      - name: Gerar métricas públicas do perfil
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python3 .github/scripts/profile_metrics.py "$PROFILE_LOGIN"
+
+      - name: Publicar imagem atualizada
+        run: |
+          if git diff --quiet -- metrics.svg; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- metrics.svg
+          git commit -m "chore(metrics): update public metrics [skip ci]"
+          git push origin HEAD:"$GITHUB_REF_NAME"
